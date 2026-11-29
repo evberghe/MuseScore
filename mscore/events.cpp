@@ -340,7 +340,7 @@ void ScoreView::mouseReleaseEvent(QMouseEvent* mouseEvent)
                   changeState(ViewState::FOTO);
                   break;
             case ViewState::NORMAL:
-                  if (startTextEditingOnMouseRelease(mouseEvent))
+                  if (!_score->editLocked() && startTextEditingOnMouseRelease(mouseEvent))
                         break;
 
                   if (modifySelection) {
@@ -385,7 +385,7 @@ void ScoreView::mousePressEventNormal(QMouseEvent* ev)
 
       Element* e = editData.element;
       if (e) {
-            if (keyState == (Qt::ShiftModifier | Qt::ControlModifier)) {
+            if (!_score->editLocked() && keyState == (Qt::ShiftModifier | Qt::ControlModifier)) {
                   cloneElement(e);
                   return;
                   }
@@ -508,7 +508,7 @@ void ScoreView::mousePressEvent(QMouseEvent* ev)
       editData.key       = 0;
 
       bool gripFound = false;
-      if (hasEditGrips() && ev->button() == Qt::LeftButton) {
+      if (!_score->editLocked() && hasEditGrips() && ev->button() == Qt::LeftButton) {
             switch (state) {
                   case ViewState::NORMAL:
                   case ViewState::EDIT:
@@ -674,7 +674,7 @@ void ScoreView::mouseMoveEvent(QMouseEvent* me)
                         changeState(ViewState::LASSO);
                         break;
                         }
-                  if (editData.element) {
+                  if (editData.element && !_score->editLocked()) {
                         if (editData.element->normalModeEditBehavior() == Element::EditBehavior::Edit && editData.curGrip != Grip::NO_GRIP) {
                               score()->startCmd();
                               editData.element->startEditDrag(editData);
@@ -758,6 +758,9 @@ void ScoreView::tripleClickTimeOut()
 
 void ScoreView::mouseDoubleClickEvent(QMouseEvent* mouseEvent)
       {
+      if (_score->editLocked())
+            return;
+
       QTimer::singleShot(QApplication::doubleClickInterval(), this, SLOT(tripleClickTimeOut()));
       tripleClickPending = true;
 

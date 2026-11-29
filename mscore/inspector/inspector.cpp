@@ -219,6 +219,7 @@ void Inspector::update(Score* s)
       if (_inspectorEdit)     // if within an inspector-originated edit
             return;
       _score = s;
+      inspectorStack->setDisabled(s && s->editLocked());
       bool sameTypes = true;
       bool sameSubtypes = true;
       if (el()) {

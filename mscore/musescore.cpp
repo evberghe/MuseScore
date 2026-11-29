@@ -4995,11 +4995,11 @@ void MuseScore::changeState(ScoreState val)
             menu->setEnabled(enable);
             }
 
-      menuWorkspaces->setEnabled(enable);
+      menuWorkspaces->setEnabled(enable || val == STATE_LOCK);
 
       transportTools->setEnabled(enable && !noSeq && seq && seq->isRunning());
       cpitchTools->setEnabled(enable);
-      zoomBox->setEnabled(enable);
+      zoomBox->setEnabled(enable || val == STATE_LOCK);
       entryTools->setEnabled(enable);
       alternativeTools->setEnabled(enable);
 
@@ -5128,6 +5128,8 @@ void MuseScore::changeState(ScoreState val)
       bool noteEntry = val & STATE_NOTE_ENTRY;
       a->setChecked(noteEntry);
       _sstate = val;
+
+      updateInspector();
 
       emit scoreStateChanged(_sstate);
 

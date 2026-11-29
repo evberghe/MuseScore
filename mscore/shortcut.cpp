@@ -2133,7 +2133,7 @@ Shortcut Shortcut::_sc[] = {
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT | STATE_PLAY,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT | STATE_PLAY | STATE_LOCK,
          "toggle-playpanel",
          QT_TRANSLATE_NOOP("action","Play Panel"),
          QT_TRANSLATE_NOOP("action","Toggle 'Play Panel'"),
@@ -2143,7 +2143,7 @@ Shortcut Shortcut::_sc[] = {
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT | STATE_PLAY,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT | STATE_PLAY | STATE_LOCK,
          "toggle-selection-window",
          QT_TRANSLATE_NOOP("action","Selection Filter"),
          QT_TRANSLATE_NOOP("action","Toggle 'Selection Filter'"),
@@ -2153,7 +2153,7 @@ Shortcut Shortcut::_sc[] = {
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT | STATE_PLAY,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT | STATE_PLAY | STATE_LOCK,
          "toggle-navigator",
          QT_TRANSLATE_NOOP("action","Navigator"),
          QT_TRANSLATE_NOOP("action","Toggle 'Navigator'"),
@@ -2163,7 +2163,7 @@ Shortcut Shortcut::_sc[] = {
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT  | STATE_PLAY,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT  | STATE_PLAY | STATE_LOCK,
          "toggle-timeline",
          QT_TRANSLATE_NOOP("action","Timeline"),
          QT_TRANSLATE_NOOP("action","Toggle 'Timeline'"),
@@ -2198,35 +2198,35 @@ Shortcut Shortcut::_sc[] = {
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT ,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT | STATE_LOCK,
          "toggle-fileoperations",
          QT_TRANSLATE_NOOP("action","File Operations"),
          QT_TRANSLATE_NOOP("action","Toggle 'File Operations' toolbar")
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT ,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT | STATE_LOCK,
          "toggle-transport",
          QT_TRANSLATE_NOOP("action","Playback Controls"),
          QT_TRANSLATE_NOOP("action","Toggle 'Playback Controls' toolbar")
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT ,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT | STATE_LOCK ,
          "toggle-concertpitch",
          QT_TRANSLATE_NOOP("action","Concert Pitch"),
          QT_TRANSLATE_NOOP("action","Toggle 'Concert Pitch' toolbar")
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT ,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT | STATE_LOCK ,
          "toggle-imagecapture",
          QT_TRANSLATE_NOOP("action","Image Capture"),
          QT_TRANSLATE_NOOP("action","Toggle 'Image Capture' toolbar")
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT ,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT | STATE_LOCK ,
          "toggle-noteinput",
          QT_TRANSLATE_NOOP("action","Note Input"),
          QT_TRANSLATE_NOOP("action","Toggle 'Note Input' toolbar")
@@ -2242,21 +2242,21 @@ Shortcut Shortcut::_sc[] = {
 #endif
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT ,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT | STATE_LOCK ,
          "toggle-alternative",
          QT_TRANSLATE_NOOP("action","Alternative Options"),
          QT_TRANSLATE_NOOP("action","Toggle 'Alternative Options' toolbar")
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT ,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT | STATE_LOCK ,
          "toggle-workspaces-toolbar",
          QT_TRANSLATE_NOOP("action","Workspaces"),
          QT_TRANSLATE_NOOP("action","Toggle 'Workspaces' toolbar"),
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT ,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT | STATE_LOCK ,
          "toggle-statusbar",
          QT_TRANSLATE_NOOP("action","Status Bar"),
          QT_TRANSLATE_NOOP("action","Toggle 'Status Bar'")
@@ -2869,7 +2869,7 @@ Shortcut Shortcut::_sc[] = {
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT | STATE_PLAY,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT | STATE_PLAY | STATE_LOCK,
          "zoomin",
          QT_TRANSLATE_NOOP("action","Zoom In"),
          QT_TRANSLATE_NOOP("action","Zoom in")
@@ -2877,7 +2877,7 @@ Shortcut Shortcut::_sc[] = {
       {
          MsWidget::MAIN_WINDOW,
          // conflicts with Ctrl+- in edit mode to enter lyrics hyphen
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY | STATE_LOCK,
          "zoomout",
          QT_TRANSLATE_NOOP("action","Zoom Out"),
          QT_TRANSLATE_NOOP("action","Zoom out")
@@ -3024,14 +3024,14 @@ Shortcut Shortcut::_sc[] = {
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY | STATE_LOCK,
          "split-h",
          QT_TRANSLATE_NOOP("action","Documents Side by Side"),
          QT_TRANSLATE_NOOP("action","Display documents side by side")
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY | STATE_LOCK,
          "split-v",
          QT_TRANSLATE_NOOP("action","Documents Stacked"),
          QT_TRANSLATE_NOOP("action","Display documents stacked")
@@ -3246,7 +3246,7 @@ Shortcut Shortcut::_sc[] = {
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY | STATE_EDIT | STATE_FOTO | STATE_TEXT_EDIT,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY | STATE_EDIT | STATE_FOTO | STATE_TEXT_EDIT | STATE_LOCK,
          "inspector",
          QT_TRANSLATE_NOOP("action","Inspector"),
          QT_TRANSLATE_NOOP("action","Show inspector")
@@ -4060,7 +4060,7 @@ Shortcut Shortcut::_sc[] = {
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL,
+         STATE_NORMAL | STATE_LOCK,
          "edit-toolbars",
          QT_TRANSLATE_NOOP("action","Customize Toolbars…"),
          QT_TRANSLATE_NOOP("action","Customize toolbars"),
