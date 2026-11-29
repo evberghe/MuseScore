@@ -7366,10 +7366,11 @@ void MuseScore::cmd(QAction* a, const QString& cmd)
             playPanel->resetSpeed();
             }
       else if (cmd == "lock") {
-            if (_sstate == STATE_LOCK)
-                  changeState(STATE_NORMAL);
-            else
-                  changeState(STATE_LOCK);
+            if (cs && cv) {
+                  MasterScore* master = cs->masterScore();
+                  master->setEditLocked(!master->editLocked());
+                  changeState(cv->mscoreState());
+                  }
             }
       else if (cmd == "find")
             showSearchDialog();

@@ -597,6 +597,7 @@ class Score : public QObject, public ScoreElement {
 
       virtual bool isMaster() const  { return false;        }
       virtual bool readOnly() const;
+      virtual bool editLocked() const;
 
       static void onElementDestruction(Element* se);
 
@@ -1306,6 +1307,7 @@ class MasterScore : public Score {
       Movements* _movements   { 0 };
 
       bool _readOnly          { false };
+      bool _editLocked        { false };
 
       CmdState _cmdState;     // modified during cmd processing
 
@@ -1347,6 +1349,8 @@ class MasterScore : public Score {
       virtual bool isMaster() const override                          { return true;        }
       virtual bool readOnly() const override                          { return _readOnly;   }
       void setReadOnly(bool ro)                                       { _readOnly = ro;     }
+      virtual bool editLocked() const override                        { return _editLocked; }
+      void setEditLocked(bool val)                                    { _editLocked = val;  }
       virtual UndoStack* undoStack() const override                   { return _movements->undo(); }
       virtual TimeSigMap* sigmap() const override                     { return _sigmap;     }
       virtual TempoMap* tempomap() const override                     { return _tempomap;   }

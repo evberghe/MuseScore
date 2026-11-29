@@ -4252,6 +4252,8 @@ ScoreState ScoreView::mscoreState() const
             }
       if (state == ViewState::PLAY)
             return STATE_PLAY;
+      if (_score->editLocked())
+            return STATE_LOCK;
       return STATE_NORMAL;
       }
 
