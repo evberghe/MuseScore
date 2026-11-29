@@ -190,6 +190,19 @@ void ScoreView::dragEnterEvent(QDragEnterEvent* event)
 
       const QMimeData* dta = event->mimeData();
 
+      if (_score->editLocked()) {
+            if (dta->hasUrls() && !dta->urls().isEmpty()) {
+                  QMimeDatabase db;
+                  if (QImageReader::supportedMimeTypes().contains(
+                          db.mimeTypeForUrl(dta->urls().front()).name().toLatin1())) {
+                        event->acceptProposedAction();
+                        return;
+                        }
+                  }
+            event->ignore();
+            return;
+            }
+
       if (dta->hasFormat(mimeSymbolListFormat) || dta->hasFormat(mimeStaffListFormat)) {
             if (event->possibleActions() & Qt::CopyAction)
                   event->setDropAction(Qt::CopyAction);
@@ -312,6 +325,11 @@ void ScoreView::dragMoveEvent(QDragMoveEvent* event)
       // we always accept the drop action
       // to get a "drop" Event:
 
+      if (_score->editLocked()) {
+            event->acceptProposedAction();
+            return;
+            }
+
       if (MScore::debugMode) {
             if (!editData.dropElement)
                   qDebug("no drop element");
@@ -319,7 +337,7 @@ void ScoreView::dragMoveEvent(QDragMoveEvent* event)
                   qDebug("<%s>", editData.dropElement->name());
             }
 
-      if (!editData.dropElement || mscore->state() == STATE_PLAY) {  // no editing during play
+      if (!editData.dropElement || mscore->state() == STATE_PLAY || _score->editLocked()) {  // no editing during play
             event->ignore();
             return;
             }
@@ -417,6 +435,12 @@ void ScoreView::dragMoveEvent(QDragMoveEvent* event)
 
 void ScoreView::dropEvent(QDropEvent* event)
       {
+      if (_score->editLocked()) {
+            dragLeaveEvent(nullptr);
+            event->acceptProposedAction();
+            return;
+            }
+
       if (state == ViewState::PLAY) {
             event->ignore();
             return;

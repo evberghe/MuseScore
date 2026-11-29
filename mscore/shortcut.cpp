@@ -2123,7 +2123,7 @@ Shortcut Shortcut::_sc[] = {
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT | STATE_PLAY,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT | STATE_PLAY | STATE_LOCK,
          "toggle-palette",
          QT_TRANSLATE_NOOP("action","Palettes"),
          QT_TRANSLATE_NOOP("action","Toggle 'Palettes'"),
@@ -3396,7 +3396,7 @@ Shortcut Shortcut::_sc[] = {
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_LOCK,
          "masterpalette",
          QT_TRANSLATE_NOOP("action","Master Palette…"),
          QT_TRANSLATE_NOOP("action","Show master palette"),

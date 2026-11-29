@@ -555,7 +555,7 @@ static void applyDrop(Score* score, ScoreView* viewer, Element* target, Element*
 bool Palette::applyPaletteElement(Element* element, Qt::KeyboardModifiers modifiers)
       {
       Score* score = mscore->currentScore();
-      if (score == 0)
+      if (score == 0 || score->editLocked())
             return false;
       const Selection sel = score->selection(); // make a copy of selection state before applying the operation.
       if (sel.isNone())
@@ -1116,8 +1116,6 @@ void Palette::prevPaletteElement()
 void Palette::applyPaletteElement()
       {
       Score* score = mscore->currentScore();
-      if (score == 0)
-            return;
       const Selection& sel = score->selection();
       if (sel.isNone())
             return;
