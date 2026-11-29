@@ -1125,7 +1125,7 @@ void Seq::process(unsigned framesPerPeriod, float* buffer)
             if (state == Transport::STOP && driverState == Transport::PLAY) {
                   if ((cachedPrefs.useJackMidi || cachedPrefs.useJackAudio) && !getAction("play")->isChecked()) {
                         // Do not play while editing elements
-                        if (mscore->state() != STATE_NORMAL || !isRunning() || !canStart())
+                        if ((mscore->state() != STATE_NORMAL && mscore->state() != STATE_LOCK) || !isRunning() || !canStart())
                               return;
                         getAction("play")->setChecked(true);
                         getAction("play")->triggered(true);

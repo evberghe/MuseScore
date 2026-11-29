@@ -2028,7 +2028,7 @@ Shortcut Shortcut::_sc[] = {
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_LOCK,
          "midi-on",
          QT_TRANSLATE_NOOP("action","MIDI Input"),
          QT_TRANSLATE_NOOP("action","Toggle 'MIDI Input'"),
@@ -2424,7 +2424,7 @@ Shortcut Shortcut::_sc[] = {
          },
       {
          MsWidget::SCORE_TAB,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY | STATE_LOCK,
          "play",
          QT_TRANSLATE_NOOP("action","Play"),
          QT_TRANSLATE_NOOP("action","Player: play"),
@@ -2485,7 +2485,7 @@ Shortcut Shortcut::_sc[] = {
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT | STATE_PLAY,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_EDIT | STATE_PLAY | STATE_LOCK,
          "rewind",
          QT_TRANSLATE_NOOP("action","Rewind"),
          QT_TRANSLATE_NOOP("action","Player: rewind"),
@@ -2501,7 +2501,7 @@ Shortcut Shortcut::_sc[] = {
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL,
+         STATE_NORMAL | STATE_LOCK,
          "repeat",
          QT_TRANSLATE_NOOP("action","Play Repeats"),
          QT_TRANSLATE_NOOP("action","Toggle 'Play Repeats'"),
@@ -2512,7 +2512,7 @@ Shortcut Shortcut::_sc[] = {
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY | STATE_LOCK,
          "pan",
          QT_TRANSLATE_NOOP("action","Pan Score"),
          QT_TRANSLATE_NOOP("action","Toggle 'Pan Score'"),
@@ -3272,7 +3272,7 @@ Shortcut Shortcut::_sc[] = {
 #endif
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY | STATE_LOCK,
          "loop",
          QT_TRANSLATE_NOOP("action","Loop Playback"),
          QT_TRANSLATE_NOOP("action","Toggle 'Loop Playback'"),
@@ -3283,7 +3283,7 @@ Shortcut Shortcut::_sc[] = {
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY | STATE_LOCK,
          "loop-in",
          QT_TRANSLATE_NOOP("action","Loop In"),
          QT_TRANSLATE_NOOP("action","Set loop in position"),
@@ -3293,7 +3293,7 @@ Shortcut Shortcut::_sc[] = {
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY | STATE_LOCK,
          "loop-out",
          QT_TRANSLATE_NOOP("action","Loop Out"),
          QT_TRANSLATE_NOOP("action","Set loop out position"),
@@ -3303,7 +3303,7 @@ Shortcut Shortcut::_sc[] = {
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY | STATE_EDIT,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY | STATE_EDIT | STATE_LOCK,
          "metronome",
          QT_TRANSLATE_NOOP("action","Metronome"),
          QT_TRANSLATE_NOOP("action","Toggle metronome playback"),
@@ -3314,7 +3314,7 @@ Shortcut Shortcut::_sc[] = {
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY | STATE_EDIT,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY | STATE_EDIT | STATE_LOCK,
          "playback-highlight",
          QT_TRANSLATE_NOOP("action","Playback Highlight"),
          QT_TRANSLATE_NOOP("action","Toggle playback highlight"),
@@ -3325,7 +3325,7 @@ Shortcut Shortcut::_sc[] = {
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY | STATE_EDIT,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY | STATE_EDIT | STATE_LOCK,
          "countin",
          QT_TRANSLATE_NOOP("action","Count-In"),
          QT_TRANSLATE_NOOP("action","Toggle 'Count-In' playback"),
@@ -3336,7 +3336,7 @@ Shortcut Shortcut::_sc[] = {
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_DISABLED | STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY | STATE_EDIT,
+         STATE_DISABLED | STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY | STATE_EDIT | STATE_LOCK,
          "independent-metronome",
          QT_TRANSLATE_NOOP("action","Independent Metronome"),
          QT_TRANSLATE_NOOP("action","Toggle independent metronome"),

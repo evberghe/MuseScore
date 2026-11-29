@@ -4997,7 +4997,7 @@ void MuseScore::changeState(ScoreState val)
 
       menuWorkspaces->setEnabled(enable || val == STATE_LOCK);
 
-      transportTools->setEnabled(enable && !noSeq && seq && seq->isRunning());
+      transportTools->setEnabled((enable || val == STATE_LOCK) && !noSeq && seq && seq->isRunning());
       cpitchTools->setEnabled(enable);
       zoomBox->setEnabled(enable || val == STATE_LOCK);
       entryTools->setEnabled(enable);
