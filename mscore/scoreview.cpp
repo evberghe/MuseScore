@@ -4778,7 +4778,7 @@ void ScoreView::midiNoteReceived(int pitch, bool chord, int velocity)
       if (!score()->undoStack()->active())
             cmd((const char*)0);
 
-      if (!chord && velocity && !realtimeTimer->isActive() && score()->usingNoteEntryMethod(NoteEntryMethod::REALTIME_AUTO)) {
+      if (noteEntryMode() && !chord && velocity && !realtimeTimer->isActive() && score()->usingNoteEntryMethod(NoteEntryMethod::REALTIME_AUTO)) {
             // First note pressed in automatic real-time mode.
             extendNoteTimer->start(preferences.getInt(PREF_IO_MIDI_REALTIMEDELAY)); // set timer to trigger repeatedly
             triggerCmdRealtimeAdvance(); // also trigger once immediately
