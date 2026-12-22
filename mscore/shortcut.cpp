@@ -2017,7 +2017,7 @@ Shortcut Shortcut::_sc[] = {
          },
       {
          MsWidget::SCORE_TAB,
-         STATE_NORMAL | STATE_NOTE_ENTRY,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_LOCK,
          "toggle-edit-playback",
          QT_TRANSLATE_NOOP("action","Toggle editing sound playback"),
          QT_TRANSLATE_NOOP("action","Toggle editing sound playback"),
@@ -2954,7 +2954,7 @@ Shortcut Shortcut::_sc[] = {
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY | STATE_LOCK,
          "synth-control",
          QT_TRANSLATE_NOOP("action","Synthesizer"),
          0,
@@ -3124,7 +3124,7 @@ Shortcut Shortcut::_sc[] = {
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY | STATE_FOTO | STATE_EDIT,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY | STATE_FOTO | STATE_EDIT | STATE_LOCK,
          "toggle-piano",
          QT_TRANSLATE_NOOP("action","Piano Keyboard"),
          QT_TRANSLATE_NOOP("action","Piano keyboard"),
@@ -3146,7 +3146,7 @@ Shortcut Shortcut::_sc[] = {
          },
       {
          MsWidget::MAIN_WINDOW,
-         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY | STATE_FOTO | STATE_EDIT,
+         STATE_NORMAL | STATE_NOTE_ENTRY | STATE_PLAY | STATE_FOTO | STATE_EDIT | STATE_LOCK,
          "toggle-scorecmp-tool",
          QT_TRANSLATE_NOOP("action","Score Comparison Tool"),
          QT_TRANSLATE_NOOP("action","Score comparison tool")
