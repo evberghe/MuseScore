@@ -1848,6 +1848,9 @@ MuseScore::MuseScore()
       menuFile->addAction(getAction(saveOnlineMenuItem));
 
       menuFile->addSeparator();
+      menuFile->addAction(getAction("lock"));
+
+      menuFile->addSeparator();
       menuFile->addAction(getAction("file-import-pdf"));
       menuFile->addAction(getAction("file-export"));
 
@@ -2647,6 +2650,7 @@ void MuseScore::retranslate()
       showMidiImportButton->setText(tr("Show MIDI import panel"));
 
       Shortcut::retranslate();
+      updateLockAction();
       WorkspacesManager::retranslateAll();
 
       if (paletteWorkspace)
@@ -4909,6 +4913,18 @@ void MuseScore::showModeText(const QString& s, bool informScreenReader)
       }
 
 //---------------------------------------------------------
+//   updateLockAction
+//---------------------------------------------------------
+
+void MuseScore::updateLockAction()
+      {
+      getAction("lock")->setText(
+            cs && cs->editLocked()
+            ? qApp->translate("action", "Unlock Score")
+            : qApp->translate("action", "Lock Score"));
+      }
+
+//---------------------------------------------------------
 //   changeState
 //---------------------------------------------------------
 
@@ -4920,6 +4936,8 @@ void MuseScore::changeState(ScoreState val)
       // disallow change to edit modes if currently in play mode
       if (_sstate == STATE_PLAY && (val == STATE_EDIT || val & STATE_ALLTEXTUAL_EDIT || val & STATE_NOTE_ENTRY))
             return;
+
+      updateLockAction();
 
       static const char* stdNames[] = {
             "note-longa", "note-breve", "pad-note-1", "pad-note-2", "pad-note-4",

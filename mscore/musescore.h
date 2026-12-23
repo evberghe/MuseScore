@@ -452,6 +452,7 @@ class MuseScore : public QMainWindow, public MuseScoreCore {
 
       void retranslate();
       void setMenuTitles();
+      void updateLockAction();
       void updateMenu(QMenu*& menu, QString menu_id, QString objectName);
 
       void playVisible(bool flag);
