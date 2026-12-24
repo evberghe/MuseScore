@@ -7389,6 +7389,7 @@ void MuseScore::cmd(QAction* a, const QString& cmd)
             if (cs && cv) {
                   MasterScore* master = cs->masterScore();
                   master->setEditLocked(!master->editLocked());
+                  storeScoreEditLock(master);
                   changeState(cv->mscoreState());
                   }
             }

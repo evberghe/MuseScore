@@ -379,6 +379,56 @@ void MuseScore::askAboutApplyingEdwinIfNeed(const QString& fileSuffix)
 }
 
 //---------------------------------------------------------
+//   scoreEditLockKey
+//---------------------------------------------------------
+
+static QString scoreEditLockKey(MasterScore* score)
+      {
+      const QFileInfo& fi = *score->fileInfo();
+      QString path = fi.canonicalFilePath();
+      QString suffix = fi.suffix().toLower();
+
+      if (path.isEmpty() || !fi.isFile())
+            return QString();
+
+      if (suffix != "mscz" && suffix != "mscx")
+            return QString();
+
+      return QStringLiteral("editLock/")
+             + QString::fromLatin1(path.toUtf8().toHex());
+      }
+
+//---------------------------------------------------------
+//   restoreScoreEditLock
+//---------------------------------------------------------
+
+void MuseScore::restoreScoreEditLock(MasterScore* score)
+      {
+      QString key = scoreEditLockKey(score);
+      if (key.isEmpty())
+            return;
+
+      QSettings scoreSettings(dataPath + "/score-settings.ini",
+                              QSettings::IniFormat);
+      score->setEditLocked(scoreSettings.value(key, false).toBool());
+      }
+
+//---------------------------------------------------------
+//   storeScoreEditLock
+//---------------------------------------------------------
+
+void MuseScore::storeScoreEditLock(MasterScore* score)
+      {
+      QString key = scoreEditLockKey(score);
+      if (key.isEmpty())
+            return;
+
+      QSettings scoreSettings(dataPath + "/score-settings.ini",
+                              QSettings::IniFormat);
+      scoreSettings.setValue(key, score->editLocked());
+      }
+
+//---------------------------------------------------------
 //   openScore
 //---------------------------------------------------------
 
@@ -428,6 +478,7 @@ Score* MuseScore::openScore(const QString& fn, bool switchTab, const bool consid
             score->doLayout();
 
             if (considerInCurrentSession) {
+                  restoreScoreEditLock(score);
                   const int tabIdx = appendScore(score);
                   if (switchTab && !isModalDialogOpen())
                         setCurrentScoreView(tabIdx);

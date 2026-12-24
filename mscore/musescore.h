@@ -463,6 +463,8 @@ class MuseScore : public QMainWindow, public MuseScoreCore {
       void symbolMenu();
       void showKeyEditor();
       bool saveFile(MasterScore* score);
+      void restoreScoreEditLock(MasterScore* score);
+      void storeScoreEditLock(MasterScore* score);
       void fingeringMenu();
 
 #ifdef SCRIPT_INTERFACE
