@@ -9236,7 +9236,8 @@ void MuseScore::init(QStringList& argv)
             });
 #endif
 
-      mscore->changeState(mscore->noScore() ? STATE_DISABLED : STATE_NORMAL);
+      ScoreView* view = mscore->currentScoreView();
+      mscore->changeState(view ? view->mscoreState() : STATE_DISABLED);
       if (mscore->_startMaximized)
             mscore->showMaximized();
       else
