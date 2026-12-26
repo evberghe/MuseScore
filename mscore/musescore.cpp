@@ -3288,7 +3288,8 @@ void MuseScore::setCurrentScoreView(ScoreView* view)
       cv->setFocus(Qt::OtherFocusReason);
       setFocusProxy(cv);
 
-      getAction("file-save")->setEnabled(cs->masterScore()->isSavable());
+      getAction("file-save")->setEnabled(!cs->masterScore()->editLocked()
+            && cs->masterScore()->isSavable());
       getAction("show-invisible")->setChecked(cs->showInvisible());
       getAction("show-unprintable")->setChecked(cs->showUnprintable());
       getAction("show-frames")->setChecked(cs->showFrames());

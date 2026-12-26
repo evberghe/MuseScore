@@ -399,6 +399,45 @@ static QString scoreEditLockKey(MasterScore* score)
       }
 
 //---------------------------------------------------------
+//   overwritesLockedScore
+//---------------------------------------------------------
+
+static bool overwritesLockedScore(Score* score, const QFileInfo& destination)
+      {
+      MasterScore* master = score->masterScore();
+      if (!master->editLocked())
+            return false;
+
+      QString originalPath = master->fileInfo()->canonicalFilePath();
+      return !originalPath.isEmpty()
+             && originalPath == destination.canonicalFilePath();
+      }
+
+//---------------------------------------------------------
+//   confirmLockedScoreDestination
+//---------------------------------------------------------
+
+static bool confirmLockedScoreDestination(QWidget* parent, Score* score,
+                                          const QFileInfo& destination, const QString& title)
+      {
+      if (overwritesLockedScore(score, destination)) {
+            QMessageBox::warning(parent, title,
+                                 QObject::tr("Cannot overwrite a locked score."));
+            return false;
+            }
+
+      if (destination.exists()) {
+            return QMessageBox::question(parent, title,
+                                         QObject::tr("%1 already exists.\nDo you want to replace it?")
+                                             .arg(destination.fileName()),
+                                         QMessageBox::Yes | QMessageBox::No,
+                                         QMessageBox::No) == QMessageBox::Yes;
+            }
+
+      return true;
+      }
+
+//---------------------------------------------------------
 //   restoreScoreEditLock
 //---------------------------------------------------------
 
@@ -1960,6 +1999,11 @@ bool MuseScore::saveAs(Score* cs_, bool saveCopy, const QString& path, const QSt
       if (ext == "mscx" || ext == "mscz") {
             // save as mscore *.msc[xz] file
             QFileInfo fi(fn);
+            if (saveCopy && overwritesLockedScore(cs_, fi)) {
+                  QMessageBox::warning(this, tr("Save a Copy"),
+                                       tr("Cannot overwrite a locked score."));
+                  return false;
+                  }
             rv = true;
             // store new file and path into score fileInfo
             // to have it accessible to resources
@@ -2546,11 +2590,15 @@ bool MuseScore::saveAs(Score* cs_, bool saveCopy)
             name = QString("%1/%2.mscz").arg(saveDirectory, fileBaseName);
 
       QString filter = fl.join(";;");
-      QString fn     = mscore->getSaveScoreName(saveDialogTitle, name, filter);
+      bool lockedCopy = saveCopy && cs_->masterScore()->editLocked();
+      QString fn     = mscore->getSaveScoreName(saveDialogTitle, name, filter,
+                                          false, !lockedCopy);
       if (fn.isEmpty())
             return false;
 
       QFileInfo fi(fn);
+      if (lockedCopy && !confirmLockedScoreDestination(this, cs_, fi, saveDialogTitle))
+            return false;
       if (saveCopy)
             mscore->lastSaveCopyDirectory = fi.absolutePath();
       else
@@ -2595,11 +2643,16 @@ bool MuseScore::saveSelection(Score* cs_)
 
       QString name   = QString("%1/%2.mscz").arg(saveDirectory, cs_->title());
       QString filter = fl.join(";;");
-      QString fn     = mscore->getSaveScoreName(saveDialogTitle, name, filter);
+      bool locked = cs_->masterScore()->editLocked();
+      QString fn     = mscore->getSaveScoreName(saveDialogTitle, name, filter,
+                                          false, !locked);
       if (fn.isEmpty())
             return false;
 
       QFileInfo fi(fn);
+      if (locked && !confirmLockedScoreDestination(this, cs_, fi, saveDialogTitle))
+            return false;
+
       mscore->lastSaveDirectory = fi.absolutePath();
 
       QString ext = fi.suffix();
